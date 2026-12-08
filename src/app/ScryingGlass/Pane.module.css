@@ -1,0 +1,44 @@
+/* MARK: Pane */
+
+.pane {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cry-space-200);
+  /* Leaves room above a pane when the side nav scrolls to it. */
+  scroll-margin-top: var(--cry-space-300);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cry-space-150);
+}
+
+/* MARK: Dials */
+/* A mono label beside each control, wrapping on narrow screens. */
+
+.dials {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cry-space-150) var(--cry-space-400);
+}
+
+.dial {
+  display: flex;
+  align-items: center;
+  gap: var(--cry-space-100);
+}
+
+/* MARK: Plate */
+/* The plate carries its own data-theme, so it sets the text color and native
+   control colors again from the tokens that theme resolves to. */
+
+.plate {
+  color: var(--cry-color-fg-primary);
+  color-scheme: light;
+}
+
+.plate[data-theme='dark'] {
+  color-scheme: dark;
+}

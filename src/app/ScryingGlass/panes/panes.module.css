@@ -1,0 +1,36 @@
+/* MARK: Specimen layouts */
+/* How the specimens sit on a pane's plate. */
+
+/* A form: fields stacked at a readable width. */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cry-space-200);
+  max-width: 420px;
+}
+
+/* A property panel: narrow label-and-value rows. */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cry-space-100);
+  max-width: 360px;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cry-space-200);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cry-space-150);
+}
+
+/* Pushes what follows it to the end of a row. */
+.spacer {
+  flex: 1 1 auto;
+}

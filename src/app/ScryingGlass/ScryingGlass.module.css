@@ -1,0 +1,12 @@
+/* MARK: Intro */
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cry-space-150);
+}
+
+/* The breadcrumb link reads as part of the catalog line. */
+.intro a {
+  color: inherit;
+}

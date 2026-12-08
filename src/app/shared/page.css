@@ -1,0 +1,54 @@
+/* Page-level defaults for every page of the site. Unlike crystals' reset.css
+   and base.css (shipped in style.css) these are opinions about a whole page,
+   not something the components rely on, so they stay here. The layer order is
+   declared at the top of @careylin/crystals/style.css. */
+@layer cry.base {
+  /* MARK: Page behavior */
+
+  /* Ensures the page occupies at least the full viewport.
+     dvh accounts for mobile browser UI (address bar, navigation)
+     and overrides the vh fallback in browsers that support it. */
+  body {
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+
+  /* Reserves space for the scrollbar, when the scrollbar is not showing.
+     Prevents flicker when changes on the page cause the scrollbar to toggle. */
+  html {
+    scrollbar-gutter: stable;
+  }
+
+  /* Scroll events captured by the scrolling area you're pointing at, by default. */
+  html {
+    overscroll-behavior: contain;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  /* Creates an explicit stacking context on the app root.
+     Prevents z-index bleed from portals, modals, or tooltips
+     from leaking out unexpectedly. */
+  #root {
+    isolation: isolate;
+  }
+
+  /* MARK: Utilities */
+
+  /* Hidden on screen, still read by assistive tech. */
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+    padding: 0;
+  }
+}

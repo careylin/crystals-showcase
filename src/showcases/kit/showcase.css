@@ -1,0 +1,218 @@
+/* The showcase kit's styles: Specimen, Demo and Row, plus the layout classes
+   showcase files use directly. Plain global CSS, because those files use the
+   class names as-is. */
+
+/* MARK: Specimen header */
+/* The layout of the header. Its type (catalog eyebrow, serif name, brand
+   binomial, note) is Heading and Text, set in the kit. */
+
+/* Leaves room above a section when the side nav scrolls to it. */
+.showcase-section {
+  scroll-margin-top: var(--cry-space-300);
+}
+
+.specimen {
+  margin: var(--cry-space-400) 0 var(--cry-space-200);
+  display: flex;
+  flex-direction: column;
+  gap: var(--cry-space-150);
+}
+
+/* MARK: Demos */
+/* A titled demo inside a component's showcase. */
+
+.demo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cry-space-150);
+  margin-block-start: var(--cry-space-300);
+}
+
+/* MARK: Specimen plates */
+/* Layout for demo content in framed Cards. The type is Heading and Text. */
+
+.plate-heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cry-space-50);
+}
+
+.plate-record {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  align-items: baseline;
+  gap: var(--cry-space-100) var(--cry-space-300);
+}
+
+.plate-split {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--cry-space-200);
+}
+
+/* MARK: Layout */
+
+.showcase-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cry-space-200);
+}
+
+.showcase-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cry-space-150);
+}
+
+/* Each item on its own line, at its natural width rather than stretched. */
+.showcase-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--cry-space-150);
+}
+
+/* Checkbox, Radio and ChoiceGroup demos: a narrow stack of rows. */
+.choice-list {
+  max-width: 320px;
+  gap: var(--cry-space-50);
+}
+
+/* ChoiceCard demos: a stack of cards, wider apart than rows. */
+.choice-cards {
+  max-width: 420px;
+  gap: var(--cry-space-100);
+}
+
+/* Property-panel demos: a narrow stack of FieldRows. */
+.field-list {
+  max-width: 320px;
+  gap: var(--cry-space-100);
+}
+
+/* TabBar demo: narrow enough that the tabs overflow and scroll. */
+.showcase-narrow {
+  max-width: 360px;
+}
+
+/* MARK: Demo content */
+
+/* SideNav demo: a small app shell with the nav beside a content area. */
+.showcase-app {
+  display: flex;
+  height: 560px;
+  border: 1px solid var(--cry-color-bdr-weak);
+  border-radius: var(--cry-radius-surface);
+  background: var(--cry-color-bg-primary);
+  overflow: hidden;
+}
+
+.showcase-app > nav {
+  background: var(--cry-color-bg-secondary);
+  border-inline-end: 1px solid var(--cry-color-bdr-weak);
+}
+
+.showcase-app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--cry-space-100);
+}
+
+.showcase-app-title {
+  padding-inline-start: var(--cry-space-100);
+}
+
+.showcase-app-main {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--cry-space-200);
+  min-width: 0;
+  padding: var(--cry-space-400);
+}
+
+/* Coachmark demo: a shorter shell, just tall enough for a few nav items. */
+.showcase-app-short {
+  height: auto;
+  max-width: 320px;
+}
+
+/* MARK: GlobalNav demos */
+
+/* A bar in a frame, so its edges show on the page. */
+.showcase-bar-frame {
+  border: 1px solid var(--cry-color-bdr-weak);
+  border-radius: var(--cry-radius-surface);
+  background: var(--cry-color-bg-primary);
+}
+
+/* The frame the reader can drag narrower, to watch the links overflow. */
+.showcase-resizable {
+  width: calc(var(--cry-space-800) * 12);
+  min-width: calc(var(--cry-space-800) * 4);
+  max-width: 100%;
+  overflow: hidden;
+  resize: horizontal;
+}
+
+/* A search field with a width of its own, for the center slot beside links. */
+.showcase-nav-search {
+  width: calc(var(--cry-space-800) * 4);
+}
+
+/* MARK: Layout demos */
+/* Stack and PageLayout: stand-in blocks and frames. */
+
+.showcase-cell {
+  padding: var(--cry-space-50) var(--cry-space-150);
+  border: 1px solid var(--cry-color-bdr-base);
+  border-radius: var(--cry-radius-sm);
+  background: var(--cry-color-bg-secondary);
+  color: var(--cry-color-fg-secondary);
+  font-size: var(--cry-fontsize-caption);
+}
+
+/* A taller block, so alignment across the stack shows. */
+.showcase-cell-tall {
+  padding-block: var(--cry-space-300);
+}
+
+/* A block that fills a region of a page, so the region's size shows. */
+.showcase-fill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(var(--cry-space-800) * 2);
+  border: 1px dashed var(--cry-color-bdr-strong);
+  border-radius: var(--cry-radius-sm);
+  color: var(--cry-color-fg-tertiary);
+  font-size: var(--cry-fontsize-caption);
+}
+
+/* A fixed box to arrange things in, so align and justify have room to act. */
+.showcase-stack-box {
+  width: calc(var(--cry-space-800) * 5);
+  height: calc(var(--cry-space-800) * 2);
+  border: 1px dashed var(--cry-color-bdr-strong);
+}
+
+/* A whole page in a frame. The reader can drag it narrower to watch the
+   regions stack, since a PageLayout answers to its own width. */
+.showcase-page-frame {
+  width: 100%;
+  min-width: calc(var(--cry-space-800) * 4);
+  max-width: 100%;
+  padding-block: var(--cry-space-200);
+  border: 1px solid var(--cry-color-bdr-weak);
+  border-radius: var(--cry-radius-surface);
+  background: var(--cry-color-bg-primary);
+  overflow: auto;
+  resize: horizontal;
+}
+
+/* An app shell has no margin to pad it, so its frame doesn't either. */
+.showcase-page-frame[data-flush] {
+  padding-block: 0;
+}
