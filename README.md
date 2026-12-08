@@ -5,7 +5,7 @@ The living style guide for Crystals, a personal React design system, published a
 ## Pages
 
 - **Catalog** (`/`): every component's showcase, with a side nav.
-- **Scrying Glass** (`/scrying-glass/`): curated panes of components, each with its own theme, size and variant dials.
+- **Scrying Glass** (`/scrying-glass/`): curated panes of components, each with its own theme, size and variant (or tone) dials.
 
 ## Layout
 

@@ -8,9 +8,11 @@ import {
   Select,
   SIZES,
   Text,
+  TONES,
   VARIANTS,
   type Size,
   type Theme,
+  type Tone,
   type Variant,
 } from '@careylin/crystals'
 import styles from './Pane.module.css'
@@ -25,6 +27,13 @@ export interface Dials {
    * `composed` and is listed under the plate.
    */
   variant<T extends Variant>(component: string, allowed: readonly T[], composed?: T): T | undefined
+  /**
+   * The tone a component should wear. At "As composed" it's `composed`
+   * (undefined means the component's own default); with a tone chosen, every
+   * specimen that calls this wears that tone. Only panes with `dial: 'tone'`
+   * have a tone to give: elsewhere it returns `composed`.
+   */
+  tone(composed?: Tone): Tone | undefined
 }
 
 /** One pane: its header copy and the specimens it renders. Each lives in `panes/`. */
@@ -35,12 +44,20 @@ export interface PaneDefinition {
   /** One word for the eyebrow, after the pane's number: "Forms". */
   kind: string
   note: ReactNode
-  /** Pass `dials.size` to each specimen, and `dials.variant(...)` to each that takes a variant. */
+  /**
+   * What the third dial changes. `variant` by default; use `tone` for a pane of
+   * messaging components, which take a tone instead of a variant.
+   */
+  dial?: 'variant' | 'tone'
+  /**
+   * Pass `dials.size` to each specimen, and `dials.variant(...)` or
+   * `dials.tone(...)`, whichever the pane's `dial` is, to each that takes one.
+   */
   render: (dials: Dials) => ReactNode
 }
 
 const AS_COMPOSED = 'composed'
-type VariantDial = Variant | typeof AS_COMPOSED
+type Choice = Variant | Tone | typeof AS_COMPOSED
 
 const THEME_OPTIONS = [
   { value: 'light', label: <Sun />, 'aria-label': 'Light' },
@@ -48,6 +65,9 @@ const THEME_OPTIONS = [
 ] as const
 
 const SIZE_OPTIONS = SIZES.map((size) => ({ value: size, label: size }))
+
+const DIAL_OPTIONS = { variant: VARIANTS, tone: TONES } as const
+const DIAL_LABELS = { variant: 'Variant', tone: 'Tone' } as const
 
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII']
 
@@ -59,17 +79,19 @@ interface PaneProps {
 
 /**
  * A section of specimens on a plate, with dials above it for theme, size and
- * variant. The dials pass props down rather than setting attributes on the
- * plate: each component writes its own `data-size` and `data-variant`, which
- * would override one inherited from a wrapper. The theme does go on the plate,
- * since the theme tokens answer to `data-theme` on any element.
+ * variant (or tone, for a pane with `dial: 'tone'`). The dials pass props down
+ * rather than setting attributes on the plate: each component writes its own
+ * `data-size`, `data-variant` and `data-tone`, which would override one
+ * inherited from a wrapper. The theme does go on the plate, since the theme
+ * tokens answer to `data-theme` on any element.
  */
 export function Pane({ pane, number }: PaneProps) {
-  const { id, name, kind, note, render } = pane
+  const { id, name, kind, note, dial = 'variant', render } = pane
   const [theme, setTheme] = useState<Theme>(getTheme)
   const [size, setSize] = useState<Size>('md')
-  const [variant, setVariant] = useState<VariantDial>(AS_COMPOSED)
-  const { specimens, declined } = renderSpecimens(render, size, variant)
+  const [choice, setChoice] = useState<Choice>(AS_COMPOSED)
+  const { specimens, declined } = renderSpecimens(render, size, dial, choice)
+  const dialLabel = DIAL_LABELS[dial]
 
   return (
     <section id={id} className={styles.pane} aria-labelledby={`${id}-name`}>
@@ -111,18 +133,18 @@ export function Pane({ pane, number }: PaneProps) {
           />
         </div>
         <div className={styles.dial}>
-          <Text as="label" catalog htmlFor={`${id}-variant`}>
-            Variant
+          <Text as="label" catalog htmlFor={`${id}-${dial}`}>
+            {dialLabel}
           </Text>
           <Select
-            id={`${id}-variant`}
+            id={`${id}-${dial}`}
             size="sm"
-            aria-label="Variant"
-            value={variant}
-            onChange={(event) => setVariant(event.target.value as VariantDial)}
+            aria-label={dialLabel}
+            value={choice}
+            onChange={(event) => setChoice(event.target.value as Choice)}
           >
             <option value={AS_COMPOSED}>As composed</option>
-            {VARIANTS.map((option) => (
+            {DIAL_OPTIONS[dial].map((option) => (
               <option key={option} value={option}>
                 {capitalize(option)}
               </option>
@@ -135,9 +157,9 @@ export function Pane({ pane, number }: PaneProps) {
         {specimens}
       </Card>
 
-      {declined.length > 0 && variant !== AS_COMPOSED ? (
+      {declined.length > 0 && choice !== AS_COMPOSED ? (
         <Text as="p" size={100} color="tertiary">
-          {capitalize(variant)} isn’t a variant of {listOf(declined)}, so {declined.length === 1 ? 'it keeps its' : 'they keep their'} own.
+          {capitalize(choice)} isn’t a variant of {listOf(declined)}, so {declined.length === 1 ? 'it keeps its' : 'they keep their'} own.
         </Text>
       ) : null}
     </section>
@@ -147,17 +169,23 @@ export function Pane({ pane, number }: PaneProps) {
 /**
  * Renders the specimens and notes which components couldn't take the chosen
  * variant. Outside the component so the list starts empty on every call.
+ * A pane's `dial` decides which of `variant` and `tone` answers to the choice;
+ * the other returns what it's given.
  */
-function renderSpecimens(render: PaneDefinition['render'], size: Size, dial: VariantDial) {
+function renderSpecimens(render: PaneDefinition['render'], size: Size, dial: 'variant' | 'tone', choice: Choice) {
   const declined: string[] = []
   const specimens = render({
     size,
     variant<T extends Variant>(component: string, allowed: readonly T[], composed?: T) {
-      if (dial === AS_COMPOSED) return composed
-      const wears = (value: Variant): value is T => (allowed as readonly Variant[]).includes(value)
-      if (wears(dial)) return dial
+      if (dial !== 'variant' || choice === AS_COMPOSED) return composed
+      const wears = (value: string): value is T => (allowed as readonly string[]).includes(value)
+      if (wears(choice)) return choice
       if (!declined.includes(component)) declined.push(component)
       return composed
+    },
+    tone(composed?: Tone) {
+      if (dial !== 'tone' || choice === AS_COMPOSED) return composed
+      return choice as Tone
     },
   })
   return { specimens, declined }
