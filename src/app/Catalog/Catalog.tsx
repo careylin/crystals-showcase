@@ -1,5 +1,5 @@
 import { Eye } from 'lucide-react'
-import { Heading, SideNavItem, SideNavSection, Stack, ThemeToggle, Text } from '@careylin/crystals'
+import { Heading, SideNavItem, SideNavSection, ThemeToggle, Text } from '@careylin/crystals'
 import { PageShell } from '../shared/PageShell'
 import { PAGES } from '../shared/pages'
 import { useActiveSection } from '../shared/useActiveSection'
